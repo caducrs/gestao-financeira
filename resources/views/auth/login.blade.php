@@ -1,5 +1,5 @@
 <x-layout>
-    <h1 class="mb-6 text-center text-2xl font-bold">◆ Gestão Financeira</h1>
+    <h1 class="mb-6 text-center text-2xl"><x-brand /></h1>
     <div class="card space-y-4">
         <form method="post" action="{{ route('demo') }}">@csrf
             <button class="btn w-full !bg-blue-600">Entrar na demonstração</button>

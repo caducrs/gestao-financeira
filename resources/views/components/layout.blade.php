@@ -10,12 +10,12 @@
     @auth
         <div class="md:flex">
             <aside class="flex flex-wrap items-center gap-1 bg-slate-900 p-4 text-sm text-slate-300 md:min-h-screen md:w-56 md:flex-col md:items-stretch">
-                <p class="mr-4 text-base font-bold text-white md:mb-6 md:mr-0">◆ Gestão Financeira</p>
-                @foreach (['dashboard' => 'Painel', 'transactions.index' => 'Lançamentos', 'settings' => 'Planejamento'] as $route => $label)
-                    <a href="{{ route($route) }}" class="rounded-lg px-3 py-2 {{ request()->routeIs($route) ? 'bg-white/10 text-white' : 'hover:bg-white/5' }}">{{ $label }}</a>
+                <x-brand class="mr-4 text-base text-white md:mb-6 md:mr-0" />
+                @foreach (['dashboard' => ['Painel', 'squares-2x2'], 'transactions.index' => ['Lançamentos', 'arrows-right-left'], 'settings' => ['Planejamento', 'adjustments-horizontal']] as $route => [$label, $icon])
+                    <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->routeIs($route) ? 'bg-white/10 text-white' : 'hover:bg-white/5' }}"><x-dynamic-component :component="'heroicon-o-'.$icon" class="size-5" />{{ $label }}</a>
                 @endforeach
                 <form method="post" action="{{ route('logout') }}" class="ml-auto md:ml-0 md:mt-auto">@csrf
-                    <button class="cursor-pointer px-3 py-2 text-slate-400 hover:text-white">Sair</button>
+                    <button class="flex cursor-pointer items-center gap-3 px-3 py-2 text-slate-400 hover:text-white"><x-heroicon-o-arrow-left-start-on-rectangle class="size-5" />Sair</button>
                 </form>
             </aside>
             <main class="min-w-0 flex-1 p-4 md:p-8">

@@ -7,7 +7,7 @@
 
     <div class="mb-4 grid gap-4 lg:grid-cols-2">
         <details class="card">
-            <summary class="cursor-pointer font-semibold">+ Novo lançamento</summary>
+            <summary class="flex cursor-pointer items-center gap-2 font-semibold"><x-heroicon-o-plus-circle class="size-5 text-blue-600" />Novo lançamento</summary>
             <form method="post" action="{{ route('transactions.store') }}" class="mt-3 grid gap-2 sm:grid-cols-2">@csrf
                 <select class="field" name="kind" aria-label="Tipo"><option value="expense">Despesa</option><option value="income">Receita</option></select>
                 <input class="field" name="description" placeholder="Descrição" aria-label="Descrição" required maxlength="120">
@@ -21,7 +21,7 @@
             </form>
         </details>
         <details class="card">
-            <summary class="cursor-pointer font-semibold">⇄ Transferir entre contas</summary>
+            <summary class="flex cursor-pointer items-center gap-2 font-semibold"><x-heroicon-o-arrows-right-left class="size-5 text-blue-600" />Transferir entre contas</summary>
             <form method="post" action="{{ route('transfers.store') }}" class="mt-3 grid gap-2 sm:grid-cols-2">@csrf
                 <label class="text-sm">De<select class="field" name="from">@foreach ($accounts as $a)<option value="{{ $a->id }}">{{ $a->name }}</option>@endforeach</select></label>
                 <label class="text-sm">Para<select class="field" name="to">@foreach ($accounts->reverse() as $a)<option value="{{ $a->id }}">{{ $a->name }}</option>@endforeach</select></label>
@@ -36,7 +36,7 @@
         <input type="hidden" name="mes" value="{{ $month->format('Y-m') }}">
         <select class="field !w-auto" name="tipo" aria-label="Filtrar tipo"><option value="">Todos os tipos</option><option value="income" @selected(request('tipo') === 'income')>Receitas</option><option value="expense" @selected(request('tipo') === 'expense')>Despesas</option></select>
         <select class="field !w-auto" name="conta" aria-label="Filtrar conta"><option value="">Todas as contas</option>@foreach ($accounts as $a)<option value="{{ $a->id }}" @selected(request('conta') == $a->id)>{{ $a->name }}</option>@endforeach</select>
-        <button class="btn">Filtrar</button>
+        <button class="btn flex items-center gap-2"><x-heroicon-m-funnel class="size-4" />Filtrar</button>
     </form>
 
     <div class="card overflow-x-auto !p-0">
@@ -52,9 +52,11 @@
                         <td class="text-right font-medium tabular-nums {{ $t->kind->value === 'income' ? 'text-emerald-700' : '' }}">{{ $t->kind->value === 'income' ? '+' : '−' }} {{ Money::format($t->amount_cents) }}</td>
                         <td class="whitespace-nowrap p-3 text-right">
                             @unless ($t->is_transfer)
-                                <form method="post" action="{{ route('transactions.pay', $t) }}" class="inline">@csrf @method('patch')<button class="link">{{ $t->paid_at ? '✓ Pago' : 'Marcar pago' }}</button></form>
+                                <form method="post" action="{{ route('transactions.pay', $t) }}" class="inline">@csrf @method('patch')<button class="icon-btn {{ $t->paid_at ? 'text-emerald-600' : 'text-slate-400' }}" title="{{ $t->paid_at ? 'Pago. Clique para desfazer' : 'Marcar como pago' }}" aria-label="{{ $t->paid_at ? 'Desfazer pagamento' : 'Marcar como pago' }}">
+                                    @if ($t->paid_at) <x-heroicon-s-check-circle class="size-5" /> @else <x-heroicon-o-check-circle class="size-5" /> @endif
+                                </button></form>
                             @endunless
-                            <form method="post" action="{{ route('transactions.destroy', $t) }}" class="ml-2 inline" onsubmit="return confirm('Excluir este lançamento?')">@csrf @method('delete')<button class="link !text-rose-700">Excluir</button></form>
+                            <form method="post" action="{{ route('transactions.destroy', $t) }}" class="ml-2 inline" onsubmit="return confirm('Excluir este lançamento?')">@csrf @method('delete')<button class="icon-btn text-slate-400 hover:text-rose-600" title="Excluir" aria-label="Excluir"><x-heroicon-o-trash class="size-5" /></button></form>
                         </td>
                     </tr>
                 @empty
