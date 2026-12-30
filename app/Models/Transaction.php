@@ -3,15 +3,16 @@
 namespace App\Models;
 
 use App\Enums\Kind;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\Concerns\BelongsToUser;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
- * @property \App\Enums\Kind $kind
+ * @property Kind $kind
  * @property int $amount_cents
- * @property \Illuminate\Support\Carbon $due_date
- * @property ?\Illuminate\Support\Carbon $paid_at
+ * @property Carbon $due_date
+ * @property ?Carbon $paid_at
  */
 class Transaction extends Model
 {

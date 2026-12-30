@@ -6,7 +6,7 @@ use App\Enums\Kind;
 use App\Models\Concerns\BelongsToUser;
 use Illuminate\Database\Eloquent\Model;
 
-/** @property \App\Enums\Kind $kind */
+/** @property Kind $kind */
 class Category extends Model
 {
     use BelongsToUser;

@@ -3,15 +3,16 @@
 namespace App\Models;
 
 use App\Enums\Kind;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\Concerns\BelongsToUser;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
- * @property \App\Enums\Kind $kind
+ * @property Kind $kind
  * @property int $amount_cents
  * @property int $day_of_month
- * @property \Illuminate\Support\Carbon $starts_on
+ * @property Carbon $starts_on
  */
 class Recurrence extends Model
 {
