@@ -50,6 +50,14 @@ class DemoData
                 }
             }
 
+            // Contas em aberto, para a previsão e o "Em aberto" do painel terem o que mostrar.
+            foreach ([['Saúde', 36000, 'Exames', 1], ['Lazer', 240000, 'Notebook', 6]] as [$name, $cents, $text, $installments]) {
+                $this->transactions->create($user, [
+                    'account_id' => $bank->id, 'category_id' => $ids[$name], 'kind' => 'expense', 'amount_cents' => $cents,
+                    'description' => $text, 'due_date' => $today->toDateString(), 'installments' => $installments,
+                ]);
+            }
+
             foreach (['Moradia' => 200000, 'Mercado' => 100000, 'Lazer' => 25000] as $name => $limit) {
                 $user->budgets()->create(['category_id' => $ids[$name], 'month' => $today->startOfMonth()->toDateString(), 'limit_cents' => $limit]);
             }
