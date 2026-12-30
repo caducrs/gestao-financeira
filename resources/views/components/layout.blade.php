@@ -6,26 +6,31 @@
     <title>Gestão Financeira</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+<body class="min-h-screen bg-canvas text-ink antialiased">
     @auth
-        <div class="md:flex">
-            <aside class="flex flex-wrap items-center gap-1 bg-slate-900 p-4 text-sm text-slate-300 md:min-h-screen md:w-56 md:flex-col md:items-stretch">
-                <x-brand class="mr-4 text-base text-white md:mb-6 md:mr-0" />
-                @foreach (['dashboard' => ['Painel', 'squares-2x2'], 'transactions.index' => ['Lançamentos', 'arrows-right-left'], 'settings' => ['Planejamento', 'adjustments-horizontal']] as $route => [$label, $icon])
-                    <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-lg px-3 py-2 {{ request()->routeIs($route) ? 'bg-white/10 text-white' : 'hover:bg-white/5' }}"><x-dynamic-component :component="'heroicon-o-'.$icon" class="size-5" />{{ $label }}</a>
-                @endforeach
-                <form method="post" action="{{ route('logout') }}" class="ml-auto md:ml-0 md:mt-auto">@csrf
-                    <button class="flex cursor-pointer items-center gap-3 px-3 py-2 text-slate-400 hover:text-white"><x-heroicon-o-arrow-left-start-on-rectangle class="size-5" />Sair</button>
+        <header class="sticky top-0 z-10 border-b border-black/5 bg-white/70 backdrop-blur-xl backdrop-saturate-150">
+            <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
+                <x-brand />
+                <nav class="order-last flex w-full gap-1 rounded-full bg-black/5 p-1 text-sm sm:order-none sm:mx-auto sm:w-auto">
+                    @foreach (['dashboard' => ['Painel', 'squares-2x2'], 'transactions.index' => ['Lançamentos', 'arrows-right-left'], 'settings' => ['Planejamento', 'adjustments-horizontal']] as $route => [$label, $icon])
+                        <a href="{{ route($route) }}" @if (request()->routeIs($route)) aria-current="page" @endif
+                            class="flex flex-1 items-center justify-center gap-1.5 rounded-full px-2 sm:px-4 py-1.5 transition {{ request()->routeIs($route) ? 'bg-white font-medium shadow-sm' : 'text-muted hover:text-ink' }}">
+                            <x-dynamic-component :component="'heroicon-o-'.$icon" class="hidden size-4 sm:block" />{{ $label }}
+                        </a>
+                    @endforeach
+                </nav>
+                <form method="post" action="{{ route('logout') }}" class="ml-auto sm:ml-0">@csrf
+                    <button class="icon-btn text-muted" title="Sair" aria-label="Sair"><x-heroicon-o-arrow-right-start-on-rectangle class="size-5" /></button>
                 </form>
-            </aside>
-            <main class="min-w-0 flex-1 p-4 md:p-8">
-                @if (session('status')) <p role="status" class="mb-4 rounded-lg bg-emerald-50 px-4 py-2 text-sm text-emerald-800">{{ session('status') }}</p> @endif
-                @if ($errors->any()) <div role="alert" class="mb-4 rounded-lg bg-rose-50 px-4 py-2 text-sm text-rose-800">@foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div> @endif
-                {{ $slot }}
-            </main>
-        </div>
+            </div>
+        </header>
+        <main class="mx-auto max-w-6xl px-5 py-8">
+            @if (session('status')) <p role="status" class="mb-5 flex items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm shadow-sm"><x-heroicon-s-check-circle class="size-5 text-emerald-600" />{{ session('status') }}</p> @endif
+            @if ($errors->any()) <div role="alert" class="mb-5 rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-800">@foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div> @endif
+            {{ $slot }}
+        </main>
     @else
-        <main class="mx-auto max-w-sm px-4 py-16">{{ $slot }}</main>
+        <main class="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-5 py-10">{{ $slot }}</main>
     @endauth
 </body>
 </html>
