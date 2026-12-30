@@ -52,9 +52,14 @@ class StatementImporter
         $seen = [];
 
         foreach ($lines as $number => $line) {
+            if ($line === '') {
+                continue;
+            }
+
             $columns = array_map('trim', str_getcsv($line, ';', '"', ''));
 
-            if ($line === '' || ($number === 0 && mb_strtolower($columns[0] ?? '') === 'data')) {
+            // Ignora o cabeçalho.
+            if ($number === 0 && mb_strtolower($columns[0]) === 'data') {
                 continue;
             }
 
@@ -62,7 +67,7 @@ class StatementImporter
                 [$date, $description, $value] = count($columns) === 3 ? $columns : throw new InvalidArgumentException('esperado 3 colunas');
                 $day = CarbonImmutable::createFromFormat('!d/m/Y', (string) $date);
 
-                if (! $day || $day->format('d/m/Y') !== $date || $description === '' || $description === null) {
+                if (! $day || $day->format('d/m/Y') !== $date || $description === '') {
                     throw new InvalidArgumentException('data ou descrição inválida');
                 }
 
