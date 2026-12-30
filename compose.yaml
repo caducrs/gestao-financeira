@@ -1,0 +1,45 @@
+x-app: &app
+  build: .
+  environment:
+    APP_ENV: local
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?defina APP_KEY no .env (make setup faz isso)}
+    APP_URL: http://localhost:${APP_PORT:-8000}
+    APP_LOCALE: pt_BR
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_DATABASE: financas
+    DB_USERNAME: financas
+    DB_PASSWORD: financas
+    LOG_CHANNEL: stderr
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  web:
+    <<: *app
+    command: web
+    ports: ["${APP_PORT:-8000}:8080"]
+  worker:
+    <<: *app
+    command: worker
+    healthcheck: { disable: true }
+  scheduler:
+    <<: *app
+    command: scheduler
+    healthcheck: { disable: true }
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: financas
+      POSTGRES_USER: financas
+      POSTGRES_PASSWORD: financas
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U financas"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  dbdata:
